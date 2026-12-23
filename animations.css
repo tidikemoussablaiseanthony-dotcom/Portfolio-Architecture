@@ -1,0 +1,132 @@
+/* ANIMATIONS DES SECTIONS */
+
+section {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .js-animations section {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .js-animations section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* CARTE BIOGRAPHIE */
+
+.bio-card {
+    max-width: 750px;
+    margin: 50px auto 0;
+    background: #ffffff;
+    border: 1px solid #e5e0d8;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.04);
+    text-align: left;
+    overflow: hidden;
+}
+
+/* TITRE CLIQUABLE */
+
+.bio-card summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 23px;
+    font-weight: 400;
+    transition: background-color 0.3s ease;
+}
+
+.bio-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.bio-card summary:hover {
+    background-color: #f5f2ed;
+}
+
+.bio-card summary:focus-visible {
+    outline: 3px solid #b89b72;
+    outline-offset: -3px;
+}
+
+/* FLECHE */
+
+.bio-arrow {
+    font-size: 30px;
+    color: #b89b72;
+    transition: transform 0.4s ease;
+}
+
+.bio-card[open] .bio-arrow {
+    transform: rotate(180deg);
+}
+
+/* DESCRIPTION */
+
+.bio-content {
+    padding: 0 30px 30px;
+    border-top: 1px solid #eee9e2;
+    animation: bioApparition 0.5s ease;
+}
+
+.bio-content p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #666666;
+}
+
+/* ANIMATION D'OUVERTURE */
+
+@keyframes bioApparition {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* VERSION MOBILE */
+
+@media (max-width: 650px) {
+
+    .bio-card summary {
+        padding: 22px;
+        font-size: 19px;
+    }
+
+    .bio-content {
+        padding: 0 22px 22px;
+    }
+
+}
+
+/* ACCESSIBILITE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bio-arrow,
+    .bio-card summary {
+        transition: none;
+    }
+
+    .bio-content {
+        animation: none;
+    }
+
+}
