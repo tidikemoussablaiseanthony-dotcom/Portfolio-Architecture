@@ -7,7 +7,7 @@
 
     <title>Tidike Moussa Blaise Anthony | Portfolio d'Architecture</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
@@ -16,11 +16,11 @@
 
     <header class="header">
 
-        <a href="#accueil" class="logo" aria-label="Retour à l'accueil">
-            <img src="logo-tmba.png" alt="Logo TMBA">
+        <a href="#accueil" class="logo" aria-label="Accueil">
+            <img src="./logo-tmba.png" alt="Logo TMBA">
         </a>
 
-        <nav class="navigation" aria-label="Navigation principale">
+        <nav class="navigation">
             <a href="#accueil">Accueil</a>
             <a href="#apropos">À propos</a>
             <a href="#projets">Projets</a>
@@ -40,56 +40,57 @@
                 PORTFOLIO D'ARCHITECTURE
             </p>
 
-            <div class="hero-content">
+            <div class="hero-center">
 
-                <button
-                    class="about-trigger"
-                    id="aboutTrigger"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="description"
-                >
-                    Qui est<br>
-                    <span>Blaise Anthony ?</span>
-                </button>
+                <details class="presentation" id="presentation">
 
-                <p class="click-instruction" id="clickInstruction">
-                    CLIQUEZ POUR DÉCOUVRIR ✦
-                </p>
+                    <summary class="presentation-title">
 
-                <div class="description" id="description" aria-hidden="true">
+                        <span class="question">
+                            Qui est Blaise Anthony ?
+                        </span>
 
-                    <div class="description-line"></div>
+                        <span class="click-instruction">
+                            CLIQUEZ POUR DÉCOUVRIR ✦
+                        </span>
 
-                    <p>
-                        Je m'appelle TIDIKE MOUSSA Blaise Anthony,
-                        un jeune passionné d'architecture,
-                        d'art et de design.
-                    </p>
+                    </summary>
 
-                    <p>
-                        Fasciné par la manière dont les formes,
-                        les espaces et les matériaux peuvent
-                        transformer notre environnement,
-                        je considère l'architecture comme
-                        un moyen d'exprimer ma créativité
-                        et ma vision du monde.
-                    </p>
+                    <div class="presentation-content">
 
-                    <p>
-                        À travers ce portfolio, je vous invite
-                        à découvrir mon univers, mes inspirations
-                        et mon ambition de donner vie à des idées
-                        qui dépassent les limites de l'imagination
-                        tout en alliant esthétique, fonctionnalité
-                        et durabilité écologique.
-                    </p>
+                        <div class="decorative-line"></div>
 
-                </div>
+                        <p>
+                            Je m'appelle TIDIKE MOUSSA Blaise Anthony,
+                            un jeune passionné d'architecture,
+                            d'art et de design.
+                        </p>
+
+                        <p>
+                            Fasciné par la manière dont les formes,
+                            les espaces et les matériaux peuvent
+                            transformer notre environnement,
+                            je considère l'architecture comme
+                            un moyen d'exprimer ma créativité
+                            et ma vision du monde.
+                        </p>
+
+                        <p>
+                            À travers ce portfolio, je vous invite
+                            à découvrir mon univers, mes inspirations
+                            et mon ambition de donner vie à des idées
+                            qui dépassent les limites de l'imagination
+                            tout en alliant esthétique, fonctionnalité
+                            et durabilité écologique.
+                        </p>
+
+                    </div>
+
+                </details>
 
             </div>
 
-            <p class="hero-bottom">
+            <p class="hero-footer">
                 ARCHITECTURE • ART • DESIGN
             </p>
 
@@ -98,7 +99,7 @@
 
         <!-- A PROPOS -->
 
-        <section id="apropos" class="about-section">
+        <section id="apropos" class="about">
 
             <h2>À propos</h2>
 
@@ -107,7 +108,7 @@
                 donner vie aux idées.
             </p>
 
-            <a href="#accueil" class="text-link">
+            <a href="#accueil" class="discover-link">
                 Découvrir qui je suis ↗
             </a>
 
@@ -116,21 +117,27 @@
 
         <!-- PROJETS -->
 
-        <section id="projets" class="projects-section">
+        <section id="projets" class="projects">
 
             <h2>Mes projets</h2>
 
-            <p>
+            <p class="section-intro">
                 Découvrez mes créations et mon univers architectural.
             </p>
 
-            <div class="project-gallery">
+            <div class="project-grid">
 
-                <img src="projet1.jpeg" alt="Projet architectural 1" loading="lazy">
+                <div class="project-card">
+                    <img src="./projet1.jpeg" alt="Projet architectural 1" loading="lazy">
+                </div>
 
-                <img src="projet2.jpeg" alt="Projet architectural 2" loading="lazy">
+                <div class="project-card">
+                    <img src="./projet2.jpeg" alt="Projet architectural 2" loading="lazy">
+                </div>
 
-                <img src="projet3.png" alt="Projet architectural 3" loading="lazy">
+                <div class="project-card">
+                    <img src="./projet3.png" alt="Projet architectural 3" loading="lazy">
+                </div>
 
             </div>
 
@@ -139,7 +146,7 @@
 
         <!-- CONTACT -->
 
-        <section id="contact" class="contact-section">
+        <section id="contact" class="contact">
 
             <h2>Contact</h2>
 
@@ -156,42 +163,8 @@
     <!-- FOOTER -->
 
     <footer>
-        © 2026 Blaise Anthony.
-        Portfolio d'Architecture.
+        © 2026 Blaise Anthony. Portfolio d'Architecture.
     </footer>
-
-
-    <!-- ANIMATION INTERACTIVE -->
-
-    <script>
-
-        const aboutTrigger = document.getElementById("aboutTrigger");
-        const description = document.getElementById("description");
-        const clickInstruction = document.getElementById("clickInstruction");
-
-        aboutTrigger.addEventListener("click", function () {
-
-            const isOpen = description.classList.toggle("visible");
-
-            aboutTrigger.classList.toggle("active", isOpen);
-
-            aboutTrigger.setAttribute("aria-expanded", String(isOpen));
-
-            description.setAttribute("aria-hidden", String(!isOpen));
-
-            if (isOpen) {
-                description.removeAttribute("inert");
-                clickInstruction.textContent = "CLIQUEZ POUR REFERMER ✦";
-            } else {
-                description.setAttribute("inert", "");
-                clickInstruction.textContent = "CLIQUEZ POUR DÉCOUVRIR ✦";
-            }
-
-        });
-
-        description.setAttribute("inert", "");
-
-    </script>
 
 </body>
 </html>
