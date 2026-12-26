@@ -1,25 +1,140 @@
-/* QUESTION CENTRALE */
+/* =====================================
+   1. PARAMETRES GENERAUX
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f8f7f5;
+    color: #222222;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =====================================
+   2. EN-TETE ET NAVIGATION
+===================================== */
+
+.header {
+    width: 100%;
+    min-height: 132px;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8f7f5;
+    border-bottom: 1px solid #e8e6e3;
+}
+
+/* LOGO TMBA */
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo img {
+    display: block;
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    border-radius: 50%;
+    transition: transform 0.4s ease;
+}
+
+.logo:hover img {
+    transform: scale(1.08);
+}
+
+/* MENU */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.navigation a {
+    color: #222222;
+    font-size: 23px;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover {
+    color: #b58c63;
+}
+
+/* =====================================
+   3. PAGE D'ACCUEIL
+===================================== */
+
+.hero {
+    min-height: calc(100vh - 132px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 180px 20px 45px;
+    text-align: center;
+}
+
+/* PETIT TITRE */
+
+.hero-subtitle {
+    color: #b58c63;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 7px;
+}
+
+/* CENTRE DE LA PAGE */
 
 .hero-center {
     width: 100%;
     max-width: 1000px;
-    margin: 90px auto;
-    text-align: center;
+    margin: 80px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
+
+/* =====================================
+   4. QUESTION INTERACTIVE
+===================================== */
 
 .presentation {
     width: 100%;
+    text-align: center;
 }
 
 .presentation-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     list-style: none;
     cursor: pointer;
-    text-align: center;
+    outline-offset: 12px;
 }
 
 .presentation-title::-webkit-details-marker {
     display: none;
 }
+
+/* QUI EST BLAISE ANTHONY ? */
 
 .question {
     display: block;
@@ -28,7 +143,8 @@
     font-weight: 300;
     letter-spacing: -3px;
     line-height: 1.2;
-    transition: 0.5s ease;
+    transition: color 0.5s ease,
+                transform 0.5s ease;
 }
 
 .presentation-title:hover .question {
@@ -36,44 +152,60 @@
     transform: translateY(-5px);
 }
 
-/* INDICATION */
+.presentation-title:focus-visible {
+    outline: 2px solid #b58c63;
+}
+
+/* INDICATION DE CLIC */
 
 .click-instruction {
     display: block;
     margin-top: 45px;
     color: #b58c63;
     font-size: 14px;
+    font-weight: 400;
     letter-spacing: 3px;
+    transition: opacity 0.4s ease;
 }
+
+/* MASQUER L'INDICATION A L'OUVERTURE */
 
 .presentation[open] .click-instruction {
     display: none;
 }
 
-/* DESCRIPTION */
+/* =====================================
+   5. DESCRIPTION
+===================================== */
 
 .presentation-content {
+    width: 100%;
     max-width: 760px;
     margin: 40px auto 0;
-    animation: apparition 0.8s ease;
+    animation: apparition 0.8s ease both;
 }
+
+/* LIGNE DECORATIVE */
 
 .decorative-line {
     width: 70px;
     height: 1px;
-    background: #b58c63;
+    background-color: #b58c63;
     margin: 0 auto 40px;
 }
+
+/* PARAGRAPHES */
 
 .presentation-content p {
     color: #555555;
     font-size: 18px;
+    font-weight: 400;
     line-height: 1.9;
     margin-bottom: 28px;
     text-align: center;
 }
 
-/* ANIMATION */
+/* ANIMATION D'APPARITION */
 
 @keyframes apparition {
     from {
@@ -87,19 +219,265 @@
     }
 }
 
-/* MOBILE */
+/* =====================================
+   6. BAS DE LA PAGE D'ACCUEIL
+===================================== */
 
-@media (max-width: 768px) {
+.hero-footer {
+    color: #b58c63;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 4px;
+}
+
+/* =====================================
+   7. SECTION A PROPOS
+===================================== */
+
+.about {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 130px 20px;
+    text-align: center;
+}
+
+.about h2 {
+    color: #222222;
+    font-size: 38px;
+    font-weight: 300;
+    margin-bottom: 35px;
+}
+
+.about p {
+    color: #555555;
+    font-size: 18px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.discover-link {
+    display: inline-block;
+    color: #b58c63;
+    font-size: 15px;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.discover-link:hover {
+    color: #222222;
+}
+
+/* =====================================
+   8. SECTION PROJETS
+===================================== */
+
+.projects {
+    padding: 120px 40px;
+    background-color: #f0eeeb;
+    text-align: center;
+}
+
+.projects h2 {
+    color: #222222;
+    font-size: 38px;
+    font-weight: 300;
+    margin-bottom: 30px;
+}
+
+.section-intro {
+    color: #555555;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 50px;
+}
+
+/* GALERIE DES PROJETS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.project-card {
+    overflow: hidden;
+    background-color: #e8e6e3;
+}
+
+.project-card img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.05);
+}
+
+/* =====================================
+   9. SECTION CONTACT
+===================================== */
+
+.contact {
+    padding: 130px 20px;
+    text-align: center;
+}
+
+.contact h2 {
+    color: #222222;
+    font-size: 38px;
+    font-weight: 300;
+    margin-bottom: 35px;
+}
+
+.contact p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #555555;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+/* =====================================
+   10. PIED DE PAGE
+===================================== */
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    color: #777777;
+    font-size: 13px;
+    border-top: 1px solid #e8e6e3;
+}
+
+/* =====================================
+   11. TABLETTES
+===================================== */
+
+@media screen and (max-width: 1000px) {
+
+    .header {
+        padding: 20px 35px;
+    }
+
+    .navigation {
+        gap: 30px;
+    }
+
+    .navigation a {
+        font-size: 18px;
+    }
+
+    .hero {
+        padding-top: 140px;
+    }
+
+    .project-grid {
+        gap: 15px;
+    }
+
+    .project-card img {
+        height: 260px;
+    }
+}
+
+/* =====================================
+   12. TELEPHONES
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    .header {
+        min-height: 110px;
+        flex-direction: column;
+        padding: 20px;
+        gap: 25px;
+    }
+
+    .logo img {
+        width: 65px;
+        height: 65px;
+    }
+
+    .navigation {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navigation a {
+        font-size: 15px;
+    }
+
+    .hero {
+        min-height: 80vh;
+        padding: 100px 20px 40px;
+    }
+
+    .hero-subtitle {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .hero-center {
+        margin: 80px auto;
+    }
+
     .question {
-        font-size: 38px;
+        font-size: clamp(36px, 9vw, 60px);
         letter-spacing: -2px;
+    }
+
+    .click-instruction {
+        margin-top: 40px;
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .presentation-content {
+        margin-top: 35px;
     }
 
     .presentation-content p {
         font-size: 15px;
+        line-height: 1.8;
     }
 
-    .click-instruction {
-        font-size: 11px;
+    .hero-footer {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .about,
+    .projects,
+    .contact {
+        padding: 80px 20px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card img {
+        height: 260px;
+    }
+}
+
+/* =====================================
+   13. ACCESSIBILITE
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
