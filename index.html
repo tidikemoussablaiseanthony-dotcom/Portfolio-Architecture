@@ -1,150 +1,197 @@
 <!DOCTYPE html>
 <html lang="fr">
- 
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
- 
+
     <title>Tidike Moussa Blaise Anthony | Portfolio d'Architecture</title>
- 
+
     <link rel="stylesheet" href="style.css">
 </head>
- 
+
 <body>
- 
+
     <!-- NAVIGATION -->
- 
+
     <header class="header">
- 
-        <a href="#accueil" class="logo">
+
+        <a href="#accueil" class="logo" aria-label="Retour à l'accueil">
             <img src="logo-tmba.png" alt="Logo TMBA">
         </a>
- 
-        <nav class="navigation">
+
+        <nav class="navigation" aria-label="Navigation principale">
             <a href="#accueil">Accueil</a>
             <a href="#apropos">À propos</a>
             <a href="#projets">Projets</a>
             <a href="#contact">Contact</a>
         </nav>
- 
+
     </header>
- 
- 
-    <!-- PAGE D'ACCUEIL -->
- 
+
+
     <main>
- 
+
+        <!-- ACCUEIL -->
+
         <section id="accueil" class="hero">
- 
+
             <p class="hero-subtitle">
                 PORTFOLIO D'ARCHITECTURE
             </p>
- 
-            <div class="names-container" id="namesContainer">
- 
-                <span class="name name-1">TIDIKE</span>
- 
-                <span class="name name-2">MOUSSA</span>
- 
-                <span class="name name-3">BLAISE</span>
- 
-                <span class="name name-4">ANTHONY</span>
- 
+
+            <div class="hero-content">
+
+                <button
+                    class="about-trigger"
+                    id="aboutTrigger"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="description"
+                >
+                    Qui est<br>
+                    <span>Blaise Anthony ?</span>
+                </button>
+
+                <p class="click-instruction" id="clickInstruction">
+                    CLIQUEZ POUR DÉCOUVRIR ✦
+                </p>
+
+                <div class="description" id="description" aria-hidden="true">
+
+                    <div class="description-line"></div>
+
+                    <p>
+                        Je m'appelle TIDIKE MOUSSA Blaise Anthony,
+                        un jeune passionné d'architecture,
+                        d'art et de design.
+                    </p>
+
+                    <p>
+                        Fasciné par la manière dont les formes,
+                        les espaces et les matériaux peuvent
+                        transformer notre environnement,
+                        je considère l'architecture comme
+                        un moyen d'exprimer ma créativité
+                        et ma vision du monde.
+                    </p>
+
+                    <p>
+                        À travers ce portfolio, je vous invite
+                        à découvrir mon univers, mes inspirations
+                        et mon ambition de donner vie à des idées
+                        qui dépassent les limites de l'imagination
+                        tout en alliant esthétique, fonctionnalité
+                        et durabilité écologique.
+                    </p>
+
+                </div>
+
             </div>
- 
-            <p class="click-instruction">
-                CLIQUEZ SUR LES NOMS ✦
+
+            <p class="hero-bottom">
+                ARCHITECTURE • ART • DESIGN
             </p>
- 
+
         </section>
- 
- 
-        <!-- PRESENTATION -->
- 
-        <section id="apropos" class="about">
- 
-            <h2>Qui est Blaise Anthony ?</h2>
- 
+
+
+        <!-- A PROPOS -->
+
+        <section id="apropos" class="about-section">
+
+            <h2>À propos</h2>
+
             <p>
-                Je suis Blaise Anthony, un jeune passionné
-                d'architecture, d'art et de design.
- 
-                À travers ce portfolio, je souhaite
-                partager ma créativité, mes inspirations
-                et ma vision de l'architecture.
-            </p>
- 
-            <p class="about-quote">
                 Explorer les formes, imaginer les espaces,
                 donner vie aux idées.
             </p>
- 
-            <p class="about-category">
-                Architecture • Art • Design
-            </p>
- 
+
+            <a href="#accueil" class="text-link">
+                Découvrir qui je suis ↗
+            </a>
+
         </section>
- 
- 
+
+
         <!-- PROJETS -->
- 
-        <section id="projets" class="projects">
- 
+
+        <section id="projets" class="projects-section">
+
             <h2>Mes projets</h2>
- 
+
             <p>
                 Découvrez mes créations et mon univers architectural.
             </p>
- 
-            <a href="#projets" class="project-link">
-                Découvrir mes créations ↗
-            </a>
- 
+
+            <div class="project-gallery">
+
+                <img src="projet1.jpeg" alt="Projet architectural 1" loading="lazy">
+
+                <img src="projet2.jpeg" alt="Projet architectural 2" loading="lazy">
+
+                <img src="projet3.png" alt="Projet architectural 3" loading="lazy">
+
+            </div>
+
         </section>
- 
- 
+
+
         <!-- CONTACT -->
- 
-        <section id="contact" class="contact">
- 
+
+        <section id="contact" class="contact-section">
+
             <h2>Contact</h2>
- 
+
             <p>
                 Pour toute collaboration ou échange
                 autour de l'architecture et du design.
             </p>
- 
+
         </section>
- 
+
     </main>
- 
- 
-    <!-- PIED DE PAGE -->
- 
+
+
+    <!-- FOOTER -->
+
     <footer>
- 
-        <p>
-            © 2026 Blaise Anthony.
-            Portfolio d'Architecture.
-        </p>
- 
+        © 2026 Blaise Anthony.
+        Portfolio d'Architecture.
     </footer>
- 
- 
-    <!-- ANIMATION DES NOMS -->
- 
+
+
+    <!-- ANIMATION INTERACTIVE -->
+
     <script>
- 
-        const namesContainer =
-            document.getElementById("namesContainer");
- 
-        namesContainer.addEventListener("click", function () {
- 
-            namesContainer.classList.toggle("expanded");
- 
+
+        const aboutTrigger = document.getElementById("aboutTrigger");
+        const description = document.getElementById("description");
+        const clickInstruction = document.getElementById("clickInstruction");
+
+        aboutTrigger.addEventListener("click", function () {
+
+            const isOpen = description.classList.toggle("visible");
+
+            aboutTrigger.classList.toggle("active", isOpen);
+
+            aboutTrigger.setAttribute("aria-expanded", String(isOpen));
+
+            description.setAttribute("aria-hidden", String(!isOpen));
+
+            if (isOpen) {
+                description.removeAttribute("inert");
+                clickInstruction.textContent = "CLIQUEZ POUR REFERMER ✦";
+            } else {
+                description.setAttribute("inert", "");
+                clickInstruction.textContent = "CLIQUEZ POUR DÉCOUVRIR ✦";
+            }
+
         });
- 
+
+        description.setAttribute("inert", "");
+
     </script>
- 
+
 </body>
 </html>
