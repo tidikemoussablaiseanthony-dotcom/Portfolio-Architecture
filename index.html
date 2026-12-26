@@ -1,259 +1,150 @@
 <!DOCTYPE html>
 <html lang="fr">
-
+ 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+ 
     <title>Tidike Moussa Blaise Anthony | Portfolio d'Architecture</title>
-
+ 
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="animations.css">
-
 </head>
-
+ 
 <body>
-
+ 
     <!-- NAVIGATION -->
-
-    <header>
-        <nav class="navbar">
-
-            <div class="logo">PORTFOLIO D'ARCHITECTURE</div>
-
-            <ul class="nav-links">
-                <li><a href="#accueil">Accueil</a></li>
-                <li><a href="#apropos">À propos</a></li>
-                <li><a href="#projets">Projets</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-
+ 
+    <header class="header">
+ 
+        <a href="#accueil" class="logo">
+            <img src="logo-tmba.png" alt="Logo TMBA">
+        </a>
+ 
+        <nav class="navigation">
+            <a href="#accueil">Accueil</a>
+            <a href="#apropos">À propos</a>
+            <a href="#projets">Projets</a>
+            <a href="#contact">Contact</a>
         </nav>
+ 
     </header>
-
+ 
+ 
+    <!-- PAGE D'ACCUEIL -->
+ 
     <main>
-
-        <!-- ACCUEIL -->
-
-        <section id="accueil">
-
-            <p class="small-title">
+ 
+        <section id="accueil" class="hero">
+ 
+            <p class="hero-subtitle">
                 PORTFOLIO D'ARCHITECTURE
             </p>
-
-            <h1 class="sr-only">
-                Tidike Moussa Blaise Anthony
-            </h1>
-
-            <!-- NOMS SUPERPOSES -->
-
-            <button
-                type="button"
-                class="name-stack"
-                id="name-stack"
-                aria-label="Écarter ou superposer les noms"
-                aria-pressed="false"
-            >
-
-                <span class="name-word">TIDIKE</span>
-                <span class="name-word">MOUSSA</span>
-                <span class="name-word">BLAISE</span>
-                <span class="name-word">ANTHONY</span>
-
-            </button>
-
-            <p class="name-hint" id="name-hint" aria-live="polite">
+ 
+            <div class="names-container" id="namesContainer">
+ 
+                <span class="name name-1">TIDIKE</span>
+ 
+                <span class="name name-2">MOUSSA</span>
+ 
+                <span class="name name-3">BLAISE</span>
+ 
+                <span class="name name-4">ANTHONY</span>
+ 
+            </div>
+ 
+            <p class="click-instruction">
                 CLIQUEZ SUR LES NOMS ✦
             </p>
-
-            <h2 class="hero-subtitle">
+ 
+        </section>
+ 
+ 
+        <!-- PRESENTATION -->
+ 
+        <section id="apropos" class="about">
+ 
+            <h2>Qui est Blaise Anthony ?</h2>
+ 
+            <p>
+                Je suis Blaise Anthony, un jeune passionné
+                d'architecture, d'art et de design.
+ 
+                À travers ce portfolio, je souhaite
+                partager ma créativité, mes inspirations
+                et ma vision de l'architecture.
+            </p>
+ 
+            <p class="about-quote">
                 Explorer les formes, imaginer les espaces,
                 donner vie aux idées.
-            </h2>
-
-            <p class="hero-description">
+            </p>
+ 
+            <p class="about-category">
                 Architecture • Art • Design
             </p>
-
-            <a href="#projets" class="btn">
+ 
+        </section>
+ 
+ 
+        <!-- PROJETS -->
+ 
+        <section id="projets" class="projects">
+ 
+            <h2>Mes projets</h2>
+ 
+            <p>
+                Découvrez mes créations et mon univers architectural.
+            </p>
+ 
+            <a href="#projets" class="project-link">
                 Découvrir mes créations ↗
             </a>
-
+ 
         </section>
-
-
-        <!-- À PROPOS -->
-
-        <section id="apropos">
-
-            <p class="small-title">À PROPOS</p>
-
-            <h2>Découvrez mon univers</h2>
-
-            <details class="bio-card">
-
-                <summary>
-                    <span>Qui est Blaise Anthony ?</span>
-                    <span class="bio-arrow" aria-hidden="true">⌄</span>
-                </summary>
-
-                <div class="bio-content">
-
-                    <p>
-                        Je suis Blaise Anthony, un jeune passionné
-                        d'architecture, d'art et de design.
-
-                        Curieux et créatif, j'aime explorer
-                        de nouvelles idées et imaginer des projets
-                        qui associent esthétique, innovation
-                        et fonctionnalité.
-                    </p>
-
-                    <p>
-                        À travers mes créations, je cherche
-                        à développer mon identité artistique
-                        et à exprimer ma vision du monde
-                        qui m'entoure.
-                    </p>
-
-                </div>
-
-            </details>
-
-        </section>
-
-
-        <!-- MES PROJETS -->
-
-        <section id="projets">
-
-            <p class="small-title">PORTFOLIO</p>
-
-            <h2>Mes créations</h2>
-
-            <p>
-                Une exploration de mes idées,
-                de mes inspirations et de mon travail.
-            </p>
-
-            <div class="gallery">
-
-                <!-- PREMIER PROJET -->
-
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img
-                            src="projet1.jpeg"
-                            alt="Premier projet de Blaise"
-                            loading="lazy"
-                        >
-
-                    </div>
-
-                    <div class="project-info">
-
-                        <h3>Projet architectural</h3>
-
-                        <p>Architecture &amp; conception</p>
-
-                    </div>
-
-                </article>
-
-
-                <!-- DEUXIÈME PROJET -->
-
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img
-                            src="projet2.jpeg"
-                            alt="Deuxième projet de Blaise"
-                            loading="lazy"
-                        >
-
-                    </div>
-
-                    <div class="project-info">
-
-                        <h3>Exploration artistique</h3>
-
-                        <p>Art &amp; créativité</p>
-
-                    </div>
-
-                </article>
-
-
-                <!-- TROISIÈME PROJET -->
-
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img
-                            src="projet3.png"
-                            alt="Troisième projet de Blaise"
-                            loading="lazy"
-                        >
-
-                    </div>
-
-                    <div class="project-info">
-
-                        <h3>Recherche en design</h3>
-
-                        <p>Design &amp; innovation</p>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
+ 
+ 
         <!-- CONTACT -->
-
-        <section id="contact">
-
-            <p class="small-title">CONTACT</p>
-
-            <h2>Entrons en contact</h2>
-
+ 
+        <section id="contact" class="contact">
+ 
+            <h2>Contact</h2>
+ 
             <p>
-                Une question, une idée ou une collaboration ?
+                Pour toute collaboration ou échange
+                autour de l'architecture et du design.
             </p>
-
-            <p>
-                Mes coordonnées seront bientôt disponibles.
-            </p>
-
+ 
         </section>
-
+ 
     </main>
-
-
+ 
+ 
     <!-- PIED DE PAGE -->
-
+ 
     <footer>
-
+ 
         <p>
             © 2026 Blaise Anthony.
             Portfolio d'Architecture.
         </p>
-
+ 
     </footer>
-
-
-    <!-- JAVASCRIPT -->
-
-    <script src="script.js"></script>
-
+ 
+ 
+    <!-- ANIMATION DES NOMS -->
+ 
+    <script>
+ 
+        const namesContainer =
+            document.getElementById("namesContainer");
+ 
+        namesContainer.addEventListener("click", function () {
+ 
+            namesContainer.classList.toggle("expanded");
+ 
+        });
+ 
+    </script>
+ 
 </body>
-
 </html>
